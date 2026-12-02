@@ -89,21 +89,28 @@
     <h2>What data Ultron accesses</h2>
     <p>Ultron requests read access to the developer's own Gmail and Google Calendar, plus the narrow write abilities listed below. Specifically:</p>
     <ul>
-      <li><b>Gmail — read:</b> message headers and body text of incoming mail, used to sort messages into categories (urgent, follow-up, meeting, newsletter, receipts), to prepare reply drafts, and to compile a daily briefing.</li>
+      <li><b>Gmail — read:</b> message headers and body text of incoming mail, used to sort messages into categories (urgent, follow-up, meeting, newsletter, receipts), to prepare reply drafts, and to compile the daily briefing and evening wrap-up.</li>
       <li><b>Gmail — labels:</b> the ability to apply existing labels to messages as part of that sorting.</li>
       <li><b>Gmail — drafts:</b> the ability to create draft replies. <b>Drafts are never sent automatically</b>; the owner reviews and sends every draft personally.</li>
-      <li><b>Gmail — send (own address only):</b> Ultron emails status notifications to the owner's own address only (e.g., daily briefing and confirmations of owner-issued calendar commands).</li>
-      <li><b>Google Calendar — read:</b> event times and titles, used to find free slots, prepare the briefing, and check for scheduling conflicts.</li>
-      <li><b>Google Calendar — create:</b> events are created <b>only</b> in response to an explicit, strictly-formatted command issued by the owner from their own email address, and only after automated conflict checks pass. Every creation is confirmed to the owner by email.</li>
+      <li><b>Gmail — send (own address only):</b> Ultron emails status notifications to the owner's own address only (daily briefing, evening wrap-up, weekly spending summary, and confirmations of owner-issued calendar commands).</li>
+      <li><b>Google Calendar — read:</b> event times and titles, used to find free slots, prepare briefings, answer the owner's schedule questions in chat, and check for scheduling conflicts.</li>
+      <li><b>Google Calendar — create:</b> events are created <b>only</b> in response to an explicit, strictly-formatted command issued by the owner — either by email from their own address or via a typed confirmation phrase in the private chat — and only after automated conflict checks pass. Every creation is confirmed back to the owner.</li>
     </ul>
-    <p>Ultron also maintains a <b>local finance ledger</b>: bank transaction export files (CSV) uploaded by the owner are parsed and stored in an SQLite database on the developer's own computer. This data involves no Google services and never leaves the machine.</p>
+    <p>Ultron also maintains a <b>local finance ledger</b>: bank and crypto-exchange transaction export files (CSV) uploaded by the owner are parsed and stored in an SQLite database on the developer's own computer. This data involves no Google services and never leaves the machine.</p>
+  </div>
+
+  <div class="card">
+    <h2>The conversational assistant</h2>
+    <p>Ultron includes a private chat interface, reachable only on the owner's local network. It is <b>read-only by design</b>: it can report balances, spending, upcoming events, and pending drafts, but it cannot send email, modify drafts, delete anything, or write to the ledger.</p>
+    <p>It holds exactly <b>one</b> write capability: creating a calendar event, and only when the owner types an exact confirmation phrase ("CONFIRM create …") that is verified by the same strict format and conflict checks as emailed commands. Conversation content is processed by the language model running locally on the developer's own machine.</p>
   </div>
 
   <div class="card">
     <h2>How data is used, processed, and stored</h2>
     <div class="highlight">
-      <b>Local-first processing:</b> all message and event content is analyzed on the developer's own computer by a language model running locally in a self-hosted container. <b>No email content, calendar content, or financial data is sent to any cloud AI service.</b>
+      <b>Local-first processing:</b> all message, calendar, and financial content is analyzed on the developer's own computer by a language model running locally in a self-hosted container. <b>No email content, calendar content, or financial data is sent to any cloud AI service.</b>
     </div>
+    <p>One exception exists, and it excludes all personal data: Ultron includes a <b>development-assistant mode</b>, used solely by the developer while building and maintaining Ultron itself. This mode sends <b>only project source files and documentation</b> (workflow definitions, project documentation — no email, calendar, financial, or message content of any kind) to <b>Groq, Inc.</b>, a cloud AI provider operating under a <b>Zero Data Retention</b> configuration, meaning submitted data is not logged or retained by the provider. Its responses suggest code changes; the owner applies all changes manually.</p>
     <p>Derived data (category assignments, short summaries, prepared drafts) and the local finance ledger are stored on the developer's own disk, in private storage not accessible to anyone else. No data is sold, rented, shared with third parties, or used for advertising of any kind. Google's limited use requirements are respected: data is used only to operate the features described above.</p>
   </div>
 
@@ -116,7 +123,7 @@
     <h2>Changes and contact</h2>
     <p>If this policy changes, the updated version will be published at this same address. For any question about Ultron or its data practices, contact the developer at <b>miroperafr@gmail.com</b>.</p>
     <p><a href="/">← Back to the Ultron home page</a></p>
-    <p>Last updated: 23 November 2026.</p>
+    <p>Last updated: 2 December 2026.</p>
   </div>
 </main>
 
@@ -126,4 +133,3 @@
 
 </body>
 </html>
-
