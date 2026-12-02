@@ -119,25 +119,26 @@
     <path d="M46 68 Q50 71 54 68" stroke="#6d4aff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
   </svg>
   <h1>Ultron</h1>
-  <p class="tagline">A private, single-user automation agent that manages email triage, calendar, and a personal finance ledger — entirely on its owner's own computer.</p>
+  <p class="tagline">A private, single-user automation agent that manages email triage, calendar, a personal finance ledger, and daily routines — with all personal data processed entirely on its owner's own computer.</p>
 </header>
 
 <main>
   <div class="card">
     <h2>What Ultron is</h2>
-    <p>Ultron is a personal automation assistant developed and operated by a single individual for their own account. It is not a public application and processes no third-party personal data. It runs locally using self-hosted automation software and an on-device language model.</p>
+    <p>Ultron is a personal automation assistant developed and operated by a single individual for their own account. It is not a public application and processes no third-party personal data. It runs locally using self-hosted automation software and an on-device language model, and includes a conversational assistant reachable through a private chat interface.</p>
   </div>
 
   <div class="card">
     <h2>What it does</h2>
     <ul class="feature-list">
       <li><b>Email triage</b> — sorts incoming messages into categories (urgent, follow-up, meeting, newsletter, receipts) and prepares reply drafts that are never sent automatically.</li>
-      <li><b>Morning briefing</b> — a daily digest of the calendar, unread mail, and free time slots, delivered to the owner's own inbox.</li>
-      <li><b>Calendar assistance</b> — reads the calendar and, only on an explicit owner-issued command verified by strict checks, creates events.</li>
-      <li><b>Finance ledger</b> — records bank-exported transaction files into a local database for spending summaries. It is strictly read-only and never moves money.</li>
+      <li><b>Daily routines</b> — a morning briefing (calendar, unread mail, free slots) and an evening wrap-up (tomorrow's schedule, pending drafts, account balances), delivered to the owner's own inbox.</li>
+      <li><b>Calendar assistance</b> — reads the calendar and, only on an explicit owner-issued command verified by strict format and conflict checks, proposes or creates events. Every creation is confirmed back to the owner.</li>
+      <li><b>Finance ledger</b> — records bank-exported transaction files into a local database, with weekly spending summaries. It is strictly read-only and never moves money.</li>
+      <li><b>Conversational assistant</b> — a private chat where the owner can ask about balances, spending, the day's schedule, and pending drafts. It is read-only by design, with one tightly gated exception: creating a calendar event, which requires an exact typed confirmation phrase and passes the same strict checks as emailed commands.</li>
     </ul>
     <div class="private-band">
-      <b>Privacy by design:</b> message and event content is processed only on the owner's own machine by a locally-running language model. No content is sent to any cloud AI service, and data is never sold, shared, or used for advertising. See the <a href="privacy.html">Privacy Policy</a> for details.
+      <b>Privacy by design:</b> all message, calendar, and financial content is processed only on the owner's own machine by a locally-running language model — it is never sent to any cloud AI service. A separate development-assistant mode processes only public project files (workflow definitions and documentation), never personal data, through a cloud provider under a zero-data-retention configuration. Data is never sold, shared, or used for advertising. See the <a href="privacy.html">Privacy Policy</a> for details.
     </div>
   </div>
 
@@ -149,7 +150,7 @@
 </main>
 
 <footer>
-  Ultron — personal automation agent · Last updated: 23 November 2026
+  Ultron — personal automation agent · Last updated: 2 December 2026
 </footer>
 
 </body>
